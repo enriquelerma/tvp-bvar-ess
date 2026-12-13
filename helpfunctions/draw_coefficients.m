@@ -8,6 +8,7 @@ T = M.T;  half = chol(s.VB,'lower');
 if M.R.H == 0 || all(isinf(s.cut),'all')
     [mu, dev] = path_gaussian(M, s, 1, T, half);  s.B = mu+dev;  s.G = restriction_rows(M, s.B);  angle = pi/2;  return
 end
+if block == 1, s = single_move_B(M, s);  angle = [];  return, end       % month by month
 first = unique([1, randi(block):block:T]);  last = [first(2:end)-1, T];  K = numel(first);
 id = repelem(1:K, last-first+1);  angle = zeros(1,K);       % block of each month
 mu = zeros(M.k,T);  dev = mu;
