@@ -1,0 +1,20 @@
+# Output of the model: large and it can be generated again
+/results/
+/figures/
+
+# The data are not published: see the README for the sources
+/data/
+
+# Temporary files of MATLAB, Excel and the system
+*.asv
+*.m~
+*.mex*
+*.autosave
+*_part.mat
+*.tmp
+*.log
+slprj/
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store
