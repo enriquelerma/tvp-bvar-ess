@@ -44,16 +44,16 @@ model.prior.tightness  = 0.2;                     % Minnesota prior of B_1
 model.prior.cross      = 0.5;                     % lags of other variables, relative to own lags
 model.prior.constant   = 1;
 model.prior.T0         = 40;                      % months of information in the prior of Sigma_1
-model.prior.k_B        = 0.03;                    % size of the time variation of B
+model.prior.k_B        = 0.015;                   % size of the time variation of B
 model.prior.k_z        = 0.1;
 M = build_model(data, dates, variables, restrictions(), model);
 
 %% 4. SAMPLER
 sampler.chains    = 6;                            % from different starting points, in parallel
-sampler.draws     = 167000;                       % per chain, burn-in included (1 million in all)
-sampler.burn      = 27000;
-sampler.thin      = 50;                           % keep one of every thin draws
-sampler.block     = 6;                            % months of B moved together (1: month by month, single_move_B)
+sampler.draws     = 450000;                       % per chain, burn-in included (2.7 million in all)
+sampler.burn      = 90000;
+sampler.thin      = 150;                          % keep one of every thin draws
+sampler.block     = 1;                           % months of B moved together (1: month by month, single_move_B)
 sampler.rotations = 2;                            % steps for Q per iteration
 sampler.checkpoint = 15000;                       % save the progress every so many draws
 files = arrayfun(@(c) fullfile(results,sprintf('chain_%d.mat',c)), 1:sampler.chains, 'UniformOutput',false);
